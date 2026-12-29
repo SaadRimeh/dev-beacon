@@ -150,7 +150,8 @@ async function collectCountry(country, continentId) {
 
   const issues = [];
   for (const repository of repositories.slice(0, 8)) {
-    const openIssues = await github(`/repos/${encodeURIComponent(repository.fullName)}/issues?state=open&sort=created&direction=desc&per_page=30`);
+    // GitHub REST paths require the owner/repository slash to remain a path separator.
+    const openIssues = await github(`/repos/${repository.fullName}/issues?state=open&sort=created&direction=desc&per_page=30`);
     for (const issue of openIssues || []) {
       if (issue.pull_request) continue;
       const labels = (issue.labels || []).map((label) => label.name || String(label));
