@@ -1,8 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T12:52:21.466Z",
+  "generatedAt": "2026-12-29T13:19:11.853Z",
   "isSample": false,
   "repositories": [
+    {
+      "name": "open-source-contribution",
+      "fullName": "hiteshchoudhary/open-source-contribution",
+      "owner": "hiteshchoudhary",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/11613311?v=4",
+      "description": "A repo to contribute in open source via README only. A dream repo for open source beginner",
+      "url": "https://github.com/hiteshchoudhary/open-source-contribution",
+      "stars": 552,
+      "forks": 1776,
+      "language": "Assembly",
+      "topics": [],
+      "updatedAt": "2026-12-29T13:03:52Z",
+      "impactScore": 100,
+      "continentId": "asia",
+      "countryId": "india",
+      "countryName": "India"
+    },
     {
       "name": "Codebox",
       "fullName": "hiteshchoudhary/Codebox",
@@ -21,34 +38,17 @@
       "countryName": "India"
     },
     {
-      "name": "js-hindi-youtube",
-      "fullName": "hiteshchoudhary/js-hindi-youtube",
-      "owner": "hiteshchoudhary",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/11613311?v=4",
-      "description": "A code repo for javascript series at Chai aur code youtube channel",
-      "url": "https://github.com/hiteshchoudhary/js-hindi-youtube",
-      "stars": 5165,
-      "forks": 2900,
-      "language": "JavaScript",
-      "topics": [],
-      "updatedAt": "2026-12-29T10:54:52Z",
-      "impactScore": 100,
-      "continentId": "asia",
-      "countryId": "india",
-      "countryName": "India"
-    },
-    {
       "name": "ultimate-linux-guide",
       "fullName": "iam-veeramalla/ultimate-linux-guide",
       "owner": "iam-veeramalla",
       "ownerAvatar": "https://avatars.githubusercontent.com/u/43399466?v=4",
       "description": "Ultimate guide to learn Linux from scratch.",
       "url": "https://github.com/iam-veeramalla/ultimate-linux-guide",
-      "stars": 4418,
+      "stars": 4419,
       "forks": 4171,
       "language": "Other",
       "topics": [],
-      "updatedAt": "2026-12-29T12:43:48Z",
+      "updatedAt": "2026-12-29T13:05:41Z",
       "impactScore": 100,
       "continentId": "asia",
       "countryId": "india",
@@ -318,7 +318,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/3771963?v=4",
       "description": "A complete computer science study plan to become a software engineer.",
       "url": "https://github.com/jwasham/coding-interview-university",
-      "stars": 366259,
+      "stars": 366262,
       "forks": 85221,
       "language": "Other",
       "topics": [
@@ -335,7 +335,7 @@
         "software-engineering",
         "study-plan"
       ],
-      "updatedAt": "2026-12-29T12:48:53Z",
+      "updatedAt": "2026-12-29T13:19:00Z",
       "impactScore": 100,
       "continentId": "north-america",
       "countryId": "united-states",
@@ -427,6 +427,29 @@
       "countryName": "United States"
     },
     {
+      "name": "javascript",
+      "fullName": "gustavoguanabara/javascript",
+      "owner": "gustavoguanabara",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/8683378?v=4",
+      "description": "Curso de JavaScript",
+      "url": "https://github.com/gustavoguanabara/javascript",
+      "stars": 4264,
+      "forks": 581,
+      "language": "HTML",
+      "topics": [
+        "curso",
+        "cursoemvideo",
+        "gratis",
+        "gustavoguanabara",
+        "javascript"
+      ],
+      "updatedAt": "2026-12-29T13:03:06Z",
+      "impactScore": 100,
+      "continentId": "south-america",
+      "countryId": "brazil",
+      "countryName": "Brazil"
+    },
+    {
       "name": "projeto-site",
       "fullName": "gustavoguanabara/projeto-site",
       "owner": "gustavoguanabara",
@@ -438,30 +461,6 @@
       "language": "HTML",
       "topics": [],
       "updatedAt": "2026-12-29T10:52:42Z",
-      "impactScore": 100,
-      "continentId": "south-america",
-      "countryId": "brazil",
-      "countryName": "Brazil"
-    },
-    {
-      "name": "html-css",
-      "fullName": "gustavoguanabara/html-css",
-      "owner": "gustavoguanabara",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/8683378?v=4",
-      "description": "Curso de HTML5 e CSS3",
-      "url": "https://github.com/gustavoguanabara/html-css",
-      "stars": 16782,
-      "forks": 3896,
-      "language": "HTML",
-      "topics": [
-        "css3",
-        "curso",
-        "cursoemvideo",
-        "gratis",
-        "gustavoguanabara",
-        "html5"
-      ],
-      "updatedAt": "2026-12-29T02:36:12Z",
       "impactScore": 100,
       "continentId": "south-america",
       "countryId": "brazil",
@@ -508,11 +507,11 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/2840?v=4",
       "description": "Solution for long term memory for agent coding CLIs and to facilitate handoff between different agent vendors",
       "url": "https://github.com/akitaonrails/ai-memory",
-      "stars": 17417,
+      "stars": 17418,
       "forks": 1396,
       "language": "Rust",
       "topics": [],
-      "updatedAt": "2026-12-29T12:32:31Z",
+      "updatedAt": "2026-12-29T12:58:00Z",
       "impactScore": 100,
       "continentId": "south-america",
       "countryId": "brazil",
@@ -971,7 +970,56 @@
       "countryName": "Syria"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "repository": "antfu/eslint-config",
+      "title": "Oxlint Integration Plan",
+      "url": "https://github.com/antfu/eslint-config/issues/767",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "language": "JavaScript",
+      "comments": 14,
+      "createdAt": "2025-10-15T02:24:14Z",
+      "relevanceScore": 72,
+      "continentId": "asia",
+      "countryId": "japan",
+      "countryName": "Japan"
+    },
+    {
+      "repository": "bricelam/VS.Data.Sqlite",
+      "title": "Allow dropping files into the database file name text box",
+      "url": "https://github.com/bricelam/VS.Data.Sqlite/issues/13",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "language": "C#",
+      "comments": 4,
+      "createdAt": "2022-07-17T02:08:37Z",
+      "relevanceScore": 67,
+      "continentId": "asia",
+      "countryId": "jordan",
+      "countryName": "Jordan"
+    },
+    {
+      "repository": "bricelam/VS.Data.Sqlite",
+      "title": "Retrieve Data should limit results",
+      "url": "https://github.com/bricelam/VS.Data.Sqlite/issues/32",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "language": "C#",
+      "comments": 2,
+      "createdAt": "2022-11-19T19:29:38Z",
+      "relevanceScore": 65,
+      "continentId": "asia",
+      "countryId": "jordan",
+      "countryName": "Jordan"
+    }
+  ],
   "maintainers": [
     {
       "login": "meory101",
@@ -979,7 +1027,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/113821964?v=4",
       "profileUrl": "https://github.com/meory101",
       "bio": "It is Meory 🌸🍄\r\n\r\n\r\n\r\n📍Code Lover \r\n📍2 October 2001\r\n📍 Full Stack Mobile Developer AI Engineer\r\n📍 Rookie Mistakes Queen ha ha ha🌚\r\n ",
-      "followers": 735,
+      "followers": 736,
       "publicRepos": 49,
       "impactScore": 100,
       "languages": [
@@ -1032,10 +1080,11 @@
       "avatar": "https://avatars.githubusercontent.com/u/11613311?v=4",
       "profileUrl": "https://github.com/hiteshchoudhary",
       "bio": "I make coding videos on youtube and for courses. My youtube channel explains my work more. Check that out",
-      "followers": 62134,
+      "followers": 62137,
       "publicRepos": 130,
       "impactScore": 100,
       "languages": [
+        "Assembly",
         "JavaScript"
       ],
       "continentId": "asia",
@@ -1049,7 +1098,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/43399466?v=4",
       "profileUrl": "https://github.com/iam-veeramalla",
       "bio": "Keep learning, sharing and growing || Principal Software Engineer at Red Hat || Open Source Enthusiast",
-      "followers": 35379,
+      "followers": 35380,
       "publicRepos": 115,
       "impactScore": 100,
       "languages": [
@@ -1155,7 +1204,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/160643822?v=4",
       "profileUrl": "https://github.com/mohamedelmougy",
       "bio": "Full Stack Developer",
-      "followers": 6044,
+      "followers": 6045,
       "publicRepos": 20,
       "impactScore": 100,
       "languages": [
@@ -1226,7 +1275,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/13622306?v=4",
       "profileUrl": "https://github.com/CelaDaniel",
       "bio": "Senior Full Stack Engineer | TypeScript, React, Next.js, Node.js, NestJS, AWS, Docker | LLMs & AI-native products",
-      "followers": 12817,
+      "followers": 12818,
       "publicRepos": 115,
       "impactScore": 100,
       "languages": [
@@ -1296,7 +1345,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/8683378?v=4",
       "profileUrl": "https://github.com/gustavoguanabara",
       "bio": "Nerd por natureza. Professor por vocação. Estou aqui para compartilhar conteúdos para iniciantes em Tecnologia.",
-      "followers": 119239,
+      "followers": 119240,
       "publicRepos": 16,
       "impactScore": 100,
       "languages": [
