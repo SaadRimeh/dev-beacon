@@ -148,24 +148,28 @@ async function collectCountry(country, continentId) {
     }
   }
 
-  const repositoryQualifiers = repositories.slice(0, 8).map((repository) => `repo:${repository.fullName}`).join(" ");
-  let issues = [];
-  if (repositoryQualifiers) {
-    const issueQuery = encodeURIComponent(`${repositoryQualifiers} is:issue is:open (label:"good first issue" OR label:"help wanted")`);
-    const issueSearch = await github(`/search/issues?q=${issueQuery}&sort=created&order=desc&per_page=12`, { search: true });
-    issues = (issueSearch.items || []).map((issue) => ({
-      repository: issue.repository_url.split("/").slice(-2).join("/"),
-      title: issue.title,
-      url: issue.html_url,
-      labels: issue.labels.map((label) => label.name || String(label)),
-      language: repositories.find((repository) => issue.repository_url.endsWith(`/repos/${repository.fullName}`))?.language || "Other",
-      comments: issue.comments || 0,
-      createdAt: issue.created_at,
-      relevanceScore: issueRelevance(issue),
-      continentId,
-      countryId: country.id,
-      countryName: country.name,
-    }));
+  const issues = [];
+  for (const repository of repositories.slice(0, 8)) {
+    const openIssues = await github(`/repos/${encodeURIComponent(repository.fullName)}/issues?state=open&sort=created&direction=desc&per_page=30`);
+    for (const issue of openIssues || []) {
+      if (issue.pull_request) continue;
+      const labels = (issue.labels || []).map((label) => label.name || String(label));
+      const normalizedLabels = labels.map((label) => label.toLowerCase());
+      if (!normalizedLabels.includes("good first issue") && !normalizedLabels.includes("help wanted")) continue;
+      issues.push({
+        repository: repository.fullName,
+        title: issue.title,
+        url: issue.html_url,
+        labels,
+        language: repository.language,
+        comments: issue.comments || 0,
+        createdAt: issue.created_at,
+        relevanceScore: issueRelevance({ ...issue, labels }),
+        continentId,
+        countryId: country.id,
+        countryName: country.name,
+      });
+    }
   }
 
   return { maintainers, repositories, issues };
