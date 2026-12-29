@@ -1,0 +1,17 @@
+{
+  "name": "dev-beacon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Geographic open-source discovery radar for GitHub Pages.",
+  "scripts": {
+    "serve": "npx --yes serve .",
+    "update-data": "node scripts/update-data.mjs",
+    "generate-badges": "node scripts/update-data.mjs --badges-only",
+    "validate": "node scripts/validate-data.mjs",
+    "check-js": "node --check app.js && node --check scripts/update-data.mjs && node --check scripts/validate-data.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

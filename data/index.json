@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "siteUrl": "https://saadrimeh.github.io/dev-beacon",
+  "defaultDataset": "global.json",
+  "continents": [
+    { "id": "asia", "name": "Asia" },
+    { "id": "africa", "name": "Africa" },
+    { "id": "europe", "name": "Europe" },
+    { "id": "north-america", "name": "North America" },
+    { "id": "south-america", "name": "South America" }
+  ],
+  "countries": [
+    { "id": "syria", "name": "Syria", "continentId": "asia", "query": "Syria" },
+    { "id": "jordan", "name": "Jordan", "continentId": "asia", "query": "Jordan" },
+    { "id": "india", "name": "India", "continentId": "asia", "query": "India" },
+    { "id": "japan", "name": "Japan", "continentId": "asia", "query": "Japan" },
+    { "id": "egypt", "name": "Egypt", "continentId": "africa", "query": "Egypt" },
+    { "id": "germany", "name": "Germany", "continentId": "europe", "query": "Germany" },
+    { "id": "united-states", "name": "United States", "continentId": "north-america", "query": "United States" },
+    { "id": "brazil", "name": "Brazil", "continentId": "south-america", "query": "Brazil" }
+  ]
+}

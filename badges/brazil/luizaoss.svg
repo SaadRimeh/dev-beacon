@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="34" role="img" aria-label="luizaoss: DevBeacon impact 92">
+  <title>luizaoss: DevBeacon impact 92</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#12251d"/>
+      <stop offset="1" stop-color="#09140f"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="294" height="34" rx="7"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="294" height="34" fill="url(#bg)"/>
+    <rect x="168" width="126" height="34" fill="#b8f34a"/>
+    <rect width="294" height="34" fill="none" stroke="#315544"/>
+  </g>
+  <g fill="#b8f34a">
+    <rect x="11" y="11" width="3" height="12" rx="1.5" opacity=".55"/>
+    <rect x="17" y="8" width="3" height="15" rx="1.5" opacity=".8"/>
+    <rect x="23" y="5" width="3" height="18" rx="1.5"/>
+  </g>
+  <text x="34" y="15" fill="#eef7f2" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" font-weight="700">luizaoss</text>
+  <text x="34" y="26" fill="#91a79c" font-family="Verdana,DejaVu Sans,sans-serif" font-size="8">Brazil · DevBeacon</text>
+  <text x="180" y="14" fill="#13200f" font-family="Verdana,DejaVu Sans,sans-serif" font-size="8" font-weight="700">IMPACT SCORE</text>
+  <text x="261" y="24" fill="#13200f" font-family="Verdana,DejaVu Sans,sans-serif" font-size="17" font-weight="700">92</text>
+</svg>

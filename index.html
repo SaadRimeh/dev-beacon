@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DevBeacon maps open-source momentum across regions so developers can discover projects, contribution opportunities, and maintainers."
+    />
+    <meta name="theme-color" content="#07130f" />
+    <title>DevBeacon — Open source, mapped</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#scope=global&tab=repos" aria-label="DevBeacon home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Dev<span>Beacon</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="data-status" id="data-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Loading radar…
+        </span>
+        <a
+          class="github-link"
+          href="https://github.com/SaadRimeh/dev-beacon"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View DevBeacon on GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C15.9 5.8 17 6.1 17 6.1c.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .7Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Open-source intelligence, by geography</p>
+          <h1 id="hero-title">Find the signal.<br /><em>Build where it matters.</em></h1>
+          <p class="hero-description">
+            Explore standout repositories, contribution-ready issues, and the people moving open source forward—globally or close to home.
+          </p>
+        </div>
+        <div class="hero-radar" aria-hidden="true">
+          <div class="radar-ring ring-one"></div>
+          <div class="radar-ring ring-two"></div>
+          <div class="radar-ring ring-three"></div>
+          <div class="radar-sweep"></div>
+          <span class="radar-point point-one"></span>
+          <span class="radar-point point-two"></span>
+          <span class="radar-point point-three"></span>
+          <span class="radar-point point-four"></span>
+          <div class="radar-label"><strong id="radar-count">0</strong><span>signals tracked</span></div>
+        </div>
+      </section>
+
+      <section class="control-deck" aria-label="Radar filters">
+        <div class="scope-group">
+          <span class="field-label">Radar scope</span>
+          <div class="segmented-control" id="scope-control" role="group" aria-label="Geographic scope">
+            <button type="button" class="scope-button is-active" data-scope="global">Global</button>
+            <button type="button" class="scope-button" data-scope="continent">Continent</button>
+            <button type="button" class="scope-button" data-scope="country">Country</button>
+          </div>
+        </div>
+
+        <label class="control-field geo-field is-hidden" id="geo-field">
+          <span class="field-label" id="geo-label">Choose a region</span>
+          <span class="input-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" /></svg>
+            <input id="geo-input" type="search" list="geo-options" autocomplete="off" placeholder="Search regions…" />
+            <datalist id="geo-options"></datalist>
+          </span>
+        </label>
+
+        <label class="control-field">
+          <span class="field-label">Language</span>
+          <span class="select-shell">
+            <select id="language-filter" aria-label="Filter by language">
+              <option value="all">All languages</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="control-field search-field">
+          <span class="field-label">Search</span>
+          <span class="input-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" /></svg>
+            <input id="search-input" type="search" autocomplete="off" placeholder="Repos, people, keywords…" />
+            <kbd>/</kbd>
+          </span>
+        </label>
+      </section>
+
+      <section class="dashboard" aria-labelledby="view-heading">
+        <div class="dashboard-heading">
+          <div>
+            <p class="section-kicker">Live radar</p>
+            <h2 id="view-heading">Global open-source pulse</h2>
+            <p id="view-summary">Ranking the strongest signals in the current dataset.</p>
+          </div>
+          <div class="result-count" id="result-count" aria-live="polite">0 results</div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Radar views">
+          <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-repos" id="tab-repos" data-tab="repos">
+            <span class="tab-icon" aria-hidden="true">⌘</span>
+            Top Repositories
+            <span class="tab-count" id="repos-count">0</span>
+          </button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-issues" id="tab-issues" data-tab="issues">
+            <span class="tab-icon" aria-hidden="true">◎</span>
+            Contribution Board
+            <span class="tab-count" id="issues-count">0</span>
+          </button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-maintainers" id="tab-maintainers" data-tab="maintainers">
+            <span class="tab-icon" aria-hidden="true">♙</span>
+            Top Maintainers
+            <span class="tab-count" id="maintainers-count">0</span>
+          </button>
+        </div>
+
+        <div class="panel-shell">
+          <section class="tab-panel" id="panel-repos" role="tabpanel" aria-labelledby="tab-repos">
+            <div class="repo-grid" id="repo-list"></div>
+          </section>
+          <section class="tab-panel" id="panel-issues" role="tabpanel" aria-labelledby="tab-issues" hidden>
+            <div class="issue-list" id="issue-list"></div>
+          </section>
+          <section class="tab-panel" id="panel-maintainers" role="tabpanel" aria-labelledby="tab-maintainers" hidden>
+            <div class="maintainer-list" id="maintainer-list"></div>
+          </section>
+
+          <div class="empty-state is-hidden" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">⌁</div>
+            <h3>No signals found</h3>
+            <p>Try another region, language, or search phrase.</p>
+            <button type="button" id="clear-filters">Clear filters</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand footer-brand" href="#scope=global&tab=repos">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Dev<span>Beacon</span></span>
+        </a>
+        <p>Built in the open for people who build in the open.</p>
+      </div>
+      <p class="footer-meta">Data sourced from the GitHub public API · <span id="footer-updated">Sample dataset</span></p>
+    </footer>
+
+    <div class="modal-backdrop" id="badge-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" id="modal-close" aria-label="Close badge preview">×</button>
+        <p class="section-kicker">Profile signal</p>
+        <h2 id="modal-title">Your DevBeacon badge</h2>
+        <p class="modal-description">Add this badge to your GitHub profile README and let your open-source work travel with you.</p>
+        <div class="badge-preview">
+          <span>Live preview</span>
+          <img id="badge-image" alt="DevBeacon profile badge preview" />
+        </div>
+        <label class="snippet-label" for="badge-snippet">Markdown snippet</label>
+        <div class="snippet-row">
+          <textarea id="badge-snippet" readonly rows="3"></textarea>
+          <button type="button" id="copy-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 16H4V4h12v1" /></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <template id="loading-template">
+      <div class="skeleton-card" aria-hidden="true"><span></span><span></span><span></span></div>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
