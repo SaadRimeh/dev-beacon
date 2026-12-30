@@ -11,7 +11,13 @@
   ],
   "countries": [
     { "id": "syria", "name": "Syria", "continentId": "asia", "query": "Syria" },
-    { "id": "jordan", "name": "Jordan", "continentId": "asia", "query": "Jordan" },
+    {
+      "id": "jordan",
+      "name": "Jordan",
+      "continentId": "asia",
+      "query": "Jordan",
+      "excludeLocationPatterns": ["south jordan", "utah", ", ut", "united states", "usa"]
+    },
     { "id": "india", "name": "India", "continentId": "asia", "query": "India" },
     { "id": "japan", "name": "Japan", "continentId": "asia", "query": "Japan" },
     { "id": "egypt", "name": "Egypt", "continentId": "africa", "query": "Egypt" },

@@ -1,4 +1,4 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -33,13 +33,33 @@ function normalizeLanguage(language) {
 }
 
 function calculateRepoImpact(repository) {
-  const updated = new Date(repository.updated_at).getTime();
+  const updated = new Date(repository.lastCommitAt || repository.pushed_at || repository.updated_at).getTime();
   const ageInDays = Math.max(0, (Date.now() - updated) / 86_400_000);
   const freshness = Math.max(0, 20 - Math.log10(ageInDays + 1) * 8);
   const reach = Math.log10((repository.stargazers_count || 0) + 1) * 15;
   const collaboration = Math.log10((repository.forks_count || 0) + 1) * 10;
   const issueActivity = Math.log10((repository.open_issues_count || 0) + 1) * 4;
   return Math.round(clamp(20 + reach + collaboration + issueActivity + freshness, 1, 100));
+}
+
+function profileLocationIsPlausible(profile, country) {
+  const location = String(profile.location || "").toLocaleLowerCase();
+  const exclusions = country.excludeLocationPatterns || [];
+  return !exclusions.some((pattern) => location.includes(String(pattern).toLocaleLowerCase()));
+}
+
+async function latestCommitDate(repository) {
+  try {
+    const branch = encodeURIComponent(repository.default_branch || "HEAD");
+    const commits = await github(`/repos/${repository.full_name}/commits?sha=${branch}&per_page=1`);
+    return commits[0]?.commit?.committer?.date
+      || commits[0]?.commit?.author?.date
+      || repository.pushed_at
+      || repository.updated_at;
+  } catch (error) {
+    console.warn(`Could not read the latest commit for ${repository.full_name}: ${error.message}`);
+    return repository.pushed_at || repository.updated_at;
+  }
 }
 
 function calculateMaintainerImpact(profile, repositories) {
@@ -88,27 +108,42 @@ async function github(endpoint, { search = false } = {}) {
 async function collectCountry(country, continentId) {
   console.log(`Scanning ${country.name}…`);
   const query = encodeURIComponent(`location:"${country.query || country.name}" type:user repos:>1`);
-  const search = await github(`/search/users?q=${query}&sort=followers&order=desc&per_page=${usersPerCountry}`, { search: true });
+  const candidatePoolSize = Math.min(Math.max(usersPerCountry * 4, usersPerCountry), 100);
+  const search = await github(`/search/users?q=${query}&sort=followers&order=desc&per_page=${candidatePoolSize}`, { search: true });
   const maintainers = [];
   const repositories = [];
   const repositoryNames = new Set();
 
   for (const candidate of search.items || []) {
+    if (maintainers.length >= usersPerCountry) break;
     const [profile, userRepositories] = await Promise.all([
       github(`/users/${encodeURIComponent(candidate.login)}`),
       github(`/users/${encodeURIComponent(candidate.login)}/repos?sort=updated&direction=desc&per_page=30&type=owner`),
     ]);
 
-    const eligibleRepositories = userRepositories
+    if (!profileLocationIsPlausible(profile, country)) {
+      console.log(`Skipping ${profile.login}: location "${profile.location || "unknown"}" does not match ${country.name}.`);
+      continue;
+    }
+
+    const candidateRepositories = userRepositories
       .filter((repository) => !repository.fork && !repository.archived && repository.size > 0)
-      .sort((left, right) => {
+      .sort((left, right) => new Date(right.pushed_at || right.updated_at).getTime() - new Date(left.pushed_at || left.updated_at).getTime())
+      .slice(0, Math.max(repositoriesPerUser * 4, 8));
+    const eligibleRepositories = await Promise.all(candidateRepositories
+      .map(async (repository) => ({
+        ...repository,
+        lastCommitAt: await latestCommitDate(repository),
+      })));
+    eligibleRepositories.sort((left, right) => {
         const leftScore = calculateRepoImpact(left);
         const rightScore = calculateRepoImpact(right);
         return rightScore - leftScore;
-      })
+      });
+    const rankedRepositories = eligibleRepositories
       .slice(0, repositoriesPerUser);
 
-    const languages = [...new Set(eligibleRepositories.map((repository) => normalizeLanguage(repository.language)))].slice(0, 4);
+    const languages = [...new Set(rankedRepositories.map((repository) => normalizeLanguage(repository.language)))].slice(0, 4);
     maintainers.push({
       login: profile.login,
       name: profile.name || profile.login,
@@ -117,7 +152,7 @@ async function collectCountry(country, continentId) {
       bio: profile.bio || "Open-source maintainer",
       followers: profile.followers || 0,
       publicRepos: profile.public_repos || 0,
-      impactScore: calculateMaintainerImpact(profile, eligibleRepositories),
+      impactScore: calculateMaintainerImpact(profile, rankedRepositories),
       languages,
       continentId,
       countryId: country.id,
@@ -125,7 +160,7 @@ async function collectCountry(country, continentId) {
       badgePath: `badges/${country.id}/${profile.login}.svg`,
     });
 
-    for (const repository of eligibleRepositories) {
+    for (const repository of rankedRepositories) {
       if (repositoryNames.has(repository.full_name)) continue;
       repositoryNames.add(repository.full_name);
       repositories.push({
@@ -139,7 +174,7 @@ async function collectCountry(country, continentId) {
         forks: repository.forks_count || 0,
         language: normalizeLanguage(repository.language),
         topics: repository.topics || [],
-        updatedAt: repository.updated_at,
+        updatedAt: repository.lastCommitAt || repository.pushed_at || repository.updated_at,
         impactScore: calculateRepoImpact(repository),
         continentId,
         countryId: country.id,
@@ -210,7 +245,6 @@ function badgeSVG(person) {
 }
 
 async function generateBadges(maintainers) {
-  await rm(badgesDirectory, { recursive: true, force: true });
   for (const person of maintainers) {
     const countryDirectory = path.join(badgesDirectory, person.countryId);
     await mkdir(countryDirectory, { recursive: true });

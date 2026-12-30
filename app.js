@@ -7,6 +7,7 @@ const state = {
   tab: "repos",
   language: "all",
   query: "",
+  geoQuery: "",
 };
 
 const store = {
@@ -22,6 +23,7 @@ const elements = {
   geoLabel: document.querySelector("#geo-label"),
   geoInput: document.querySelector("#geo-input"),
   geoOptions: document.querySelector("#geo-options"),
+  geoFeedback: document.querySelector("#geo-feedback"),
   languageFilter: document.querySelector("#language-filter"),
   searchInput: document.querySelector("#search-input"),
   tabs: [...document.querySelectorAll(".tab-button")],
@@ -123,6 +125,7 @@ function parseHash() {
   state.tab = ["repos", "issues", "maintainers"].includes(requestedTab) ? requestedTab : "repos";
   state.language = params.get("lang") || "all";
   state.query = params.get("q") || "";
+  state.geoQuery = "";
 }
 
 function writeHash({ replace = true } = {}) {
@@ -153,7 +156,11 @@ function validateState() {
     state.id = "";
   } else {
     const collection = currentGeoCollection();
-    if (!collection.some((item) => item.id === state.id)) state.id = defaultGeoId();
+    if (state.geoQuery) {
+      state.id = "";
+    } else if (!collection.some((item) => item.id === state.id)) {
+      state.id = defaultGeoId();
+    }
   }
 
   const languages = availableLanguages();
@@ -184,8 +191,8 @@ function matchesLanguage(item) {
 }
 
 function matchesQuery(item, fields) {
-  if (!state.query) return true;
-  const needle = state.query.trim().toLocaleLowerCase();
+  const needle = String(state.query || "").trim().toLocaleLowerCase();
+  if (!needle) return true;
   return fields.some((field) => {
     const value = item[field];
     if (Array.isArray(value)) return value.join(" ").toLocaleLowerCase().includes(needle);
@@ -219,6 +226,7 @@ function filteredData() {
 
 function currentLocation() {
   if (state.scope === "global") return { id: "global", name: "Global" };
+  if (state.geoQuery && !state.id) return { id: "unavailable", name: state.geoQuery };
   return currentGeoCollection().find((item) => item.id === state.id) || { id: "global", name: "Global" };
 }
 
@@ -244,9 +252,15 @@ function renderControls() {
   if (hasGeo) {
     const collection = currentGeoCollection();
     const selected = currentLocation();
+    const hasUnavailableGeo = Boolean(state.geoQuery && !state.id);
     elements.geoLabel.textContent = state.scope === "continent" ? "Choose continent" : "Choose country";
     elements.geoInput.placeholder = state.scope === "continent" ? "Search continents…" : "Search countries…";
-    elements.geoInput.value = selected.name;
+    elements.geoInput.value = hasUnavailableGeo ? state.geoQuery : selected.name;
+    elements.geoInput.setAttribute("aria-invalid", String(hasUnavailableGeo));
+    elements.geoFeedback.classList.toggle("is-warning", hasUnavailableGeo);
+    elements.geoFeedback.textContent = hasUnavailableGeo
+      ? `${state.geoQuery} isn't tracked yet. Available: ${collection.map((item) => item.name).join(", ")}.`
+      : "";
     elements.geoOptions.innerHTML = collection
       .map((item) => `<option value="${escapeHTML(item.name)}" data-id="${escapeHTML(item.id)}"></option>`)
       .join("");
@@ -350,6 +364,13 @@ function render() {
   const isEmpty = selected.length === 0;
   activePanel.hidden = isEmpty;
   elements.emptyState.classList.toggle("is-hidden", !isEmpty);
+  if (state.scope !== "global" && state.geoQuery && !state.id) {
+    elements.emptyState.querySelector("h3").textContent = `${state.geoQuery} isn't tracked yet`;
+    elements.emptyState.querySelector("p").textContent = `Currently tracking: ${currentGeoCollection().map((item) => item.name).join(", ")}.`;
+  } else {
+    elements.emptyState.querySelector("h3").textContent = "No signals found";
+    elements.emptyState.querySelector("p").textContent = "Try another region, language, or search phrase.";
+  }
   elements.resultCount.textContent = `${selected.length} result${selected.length === 1 ? "" : "s"}`;
 
   const location = currentLocation();
@@ -372,6 +393,7 @@ function render() {
 function setScope(scope) {
   state.scope = scope;
   state.id = "";
+  state.geoQuery = "";
   state.language = "all";
   validateState();
   render();
@@ -384,11 +406,18 @@ function setTab(tab, { addHistory = true } = {}) {
 }
 
 function selectGeoFromInput() {
-  const typed = elements.geoInput.value.trim().toLocaleLowerCase();
+  const rawValue = elements.geoInput.value;
+  const typed = rawValue.trim().toLocaleLowerCase();
   const match = currentGeoCollection().find((item) => item.name.toLocaleLowerCase() === typed || item.id === typed);
-  if (!match || match.id === state.id) return;
-  state.id = match.id;
-  state.language = "all";
+  if (match) {
+    if (match.id === state.id && !state.geoQuery) return;
+    state.id = match.id;
+    state.geoQuery = "";
+    state.language = "all";
+  } else {
+    state.id = "";
+    state.geoQuery = rawValue;
+  }
   render();
 }
 
@@ -457,7 +486,7 @@ function bindEvents() {
   elements.searchInput.addEventListener("input", () => {
     window.clearTimeout(searchTimer);
     searchTimer = window.setTimeout(() => {
-      state.query = elements.searchInput.value.trim();
+      state.query = elements.searchInput.value;
       render();
     }, 80);
   });

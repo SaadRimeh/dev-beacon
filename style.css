@@ -490,6 +490,20 @@ main,
   display: none;
 }
 
+.geo-feedback {
+  display: block;
+  min-height: 1.25em;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.geo-feedback.is-warning { color: var(--signal); }
+
+.input-shell input[aria-invalid="true"] {
+  border-color: var(--signal);
+}
+
 .dashboard {
   padding: 75px 0 100px;
 }
