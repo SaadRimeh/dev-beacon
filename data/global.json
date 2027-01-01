@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T11:09:53.714Z",
+  "generatedAt": "2027-01-01T11:16:02.813Z",
   "isSample": false,
   "repositories": [
     {
@@ -11,7 +11,7 @@
       "description": "Your own API Hub to learn and master API interaction. Ideal for frontend, mobile dev and backend developers. ",
       "url": "https://github.com/hiteshchoudhary/apihub",
       "stars": 9898,
-      "forks": 1519,
+      "forks": 1518,
       "language": "JavaScript",
       "topics": [
         "api",
@@ -33,7 +33,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/43399466?v=4",
       "description": "Repo for learning observability",
       "url": "https://github.com/iam-veeramalla/observability-zero-to-hero",
-      "stars": 3203,
+      "stars": 3204,
       "forks": 5013,
       "language": "Go",
       "topics": [],
@@ -68,7 +68,7 @@
       "description": "Spring and Spring Boot Tutorial For Absolute Beginners - 10-in-1 - Spring to Spring Boot to REST API to Full Stack to Containers to Cloud",
       "url": "https://github.com/in28minutes/master-spring-and-spring-boot",
       "stars": 1891,
-      "forks": 892,
+      "forks": 891,
       "language": "Java",
       "topics": [
         "aws",
@@ -102,14 +102,31 @@
       "countryName": "India"
     },
     {
+      "name": "pulls.review",
+      "fullName": "antfu/pulls.review",
+      "owner": "antfu",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/11247099?v=4",
+      "description": "A better way for review GitHub Pull Requests",
+      "url": "https://github.com/antfu/pulls.review",
+      "stars": 654,
+      "forks": 50,
+      "language": "TypeScript",
+      "topics": [],
+      "updatedAt": "2027-01-01T10:26:09Z",
+      "impactScore": 100,
+      "continentId": "asia",
+      "countryId": "japan",
+      "countryName": "Japan"
+    },
+    {
       "name": "skills",
       "fullName": "antfu/skills",
       "owner": "antfu",
       "ownerAvatar": "https://avatars.githubusercontent.com/u/11247099?v=4",
       "description": "Anthony Fu's curated collection of agent skills.",
       "url": "https://github.com/antfu/skills",
-      "stars": 6185,
-      "forks": 345,
+      "stars": 6189,
+      "forks": 344,
       "language": "TypeScript",
       "topics": [
         "agent-skills",
@@ -122,21 +139,22 @@
       "countryName": "Japan"
     },
     {
-      "name": "eslint-config",
-      "fullName": "antfu/eslint-config",
-      "owner": "antfu",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/11247099?v=4",
-      "description": "Anthony's ESLint config preset",
-      "url": "https://github.com/antfu/eslint-config",
-      "stars": 6283,
-      "forks": 578,
-      "language": "JavaScript",
+      "name": "Lasp",
+      "fullName": "keijiro/Lasp",
+      "owner": "keijiro",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/343936?v=4",
+      "description": "Low-latency Audio Signal Processing plugin for Unity",
+      "url": "https://github.com/keijiro/Lasp",
+      "stars": 1703,
+      "forks": 130,
+      "language": "C#",
       "topics": [
-        "eslint",
-        "eslint-config",
-        "eslint-flat-config"
+        "audio",
+        "sound",
+        "unity",
+        "unity3d"
       ],
-      "updatedAt": "2026-12-29T08:37:52Z",
+      "updatedAt": "2026-12-03T07:55:09Z",
       "impactScore": 100,
       "continentId": "asia",
       "countryId": "japan",
@@ -150,7 +168,7 @@
       "description": "🌟 A curated collection of free, high quality AI tools 🤖, APIs 🔗, datasets 📊, and learning resources 📚 covering machine learning 🧠, deep learning 🧩, generative AI 🎨, NLP 💬, and data science 📈. Designed to help developers 👩‍💻, researchers 🔬, and creators ✨ explore and build with AI faster ⚡.",
       "url": "https://github.com/CelaDaniel/free-ai-resources-x",
       "stars": 1066,
-      "forks": 168,
+      "forks": 169,
       "language": "Other",
       "topics": [
         "ai",
@@ -187,8 +205,8 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/3771963?v=4",
       "description": "A complete computer science study plan to become a software engineer.",
       "url": "https://github.com/jwasham/coding-interview-university",
-      "stars": 366359,
-      "forks": 85215,
+      "stars": 366403,
+      "forks": 85214,
       "language": "Other",
       "topics": [
         "algorithm",
@@ -234,8 +252,8 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/4048251?v=4",
       "description": "My dotfiles and personal preferences",
       "url": "https://github.com/CoreyMSchafer/dotfiles",
-      "stars": 974,
-      "forks": 644,
+      "stars": 975,
+      "forks": 643,
       "language": "Shell",
       "topics": [],
       "updatedAt": "2026-12-18T23:03:13Z",
@@ -251,8 +269,8 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/3488554?v=4",
       "description": "The Bug Hunters Methodology",
       "url": "https://github.com/jhaddix/tbhm",
-      "stars": 4454,
-      "forks": 832,
+      "stars": 4456,
+      "forks": 831,
       "language": "Other",
       "topics": [],
       "updatedAt": "2023-01-17T06:56:32Z",
@@ -262,17 +280,17 @@
       "countryName": "United States"
     },
     {
-      "name": "ai-jail",
-      "fullName": "akitaonrails/ai-jail",
+      "name": "ai-memory",
+      "fullName": "akitaonrails/ai-memory",
       "owner": "akitaonrails",
       "ownerAvatar": "https://avatars.githubusercontent.com/u/2840?v=4",
-      "description": "Multi-OS sandbox to run AI agents with better constraints (it is not 100% secure, but enough)",
-      "url": "https://github.com/akitaonrails/ai-jail",
-      "stars": 1614,
-      "forks": 173,
+      "description": "Solution for long term memory for agent coding CLIs and to facilitate handoff between different agent vendors",
+      "url": "https://github.com/akitaonrails/ai-memory",
+      "stars": 17496,
+      "forks": 1405,
       "language": "Rust",
       "topics": [],
-      "updatedAt": "2026-12-31T10:02:07Z",
+      "updatedAt": "2027-01-01T10:14:39Z",
       "impactScore": 100,
       "continentId": "south-america",
       "countryId": "brazil",
@@ -285,11 +303,11 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/2840?v=4",
       "description": "Rust-based waybar widget to monitor status of Claude, GPT, GLM, OpenRouter plans/credits - inspired by claudebar/codexbar",
       "url": "https://github.com/akitaonrails/ai-usagebar",
-      "stars": 861,
+      "stars": 860,
       "forks": 221,
       "language": "Rust",
       "topics": [],
-      "updatedAt": "2026-12-27T18:24:11Z",
+      "updatedAt": "2026-12-31T17:10:31Z",
       "impactScore": 100,
       "continentId": "south-america",
       "countryId": "brazil",
@@ -347,23 +365,6 @@
       "countryName": "Germany"
     },
     {
-      "name": "KinoAqua",
-      "fullName": "keijiro/KinoAqua",
-      "owner": "keijiro",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/343936?v=4",
-      "description": "Watercolor effect for Unity URP",
-      "url": "https://github.com/keijiro/KinoAqua",
-      "stars": 581,
-      "forks": 42,
-      "language": "C#",
-      "topics": [],
-      "updatedAt": "2026-12-18T07:02:41Z",
-      "impactScore": 91,
-      "continentId": "asia",
-      "countryId": "japan",
-      "countryName": "Japan"
-    },
-    {
       "name": "Codebox",
       "fullName": "hiteshchoudhary/Codebox",
       "owner": "hiteshchoudhary",
@@ -375,7 +376,7 @@
       "language": "JavaScript",
       "topics": [],
       "updatedAt": "2026-09-09T21:21:57Z",
-      "impactScore": 90,
+      "impactScore": 89,
       "continentId": "asia",
       "countryId": "india",
       "countryName": "India"
@@ -466,7 +467,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/8683378?v=4",
       "description": "GTA desenvolvido de forma agêntica com vibe coding",
       "url": "https://github.com/gustavoguanabara/gta",
-      "stars": 211,
+      "stars": 212,
       "forks": 29,
       "language": "JavaScript",
       "topics": [],
@@ -502,8 +503,8 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/4048251?v=4",
       "description": "No description provided.",
       "url": "https://github.com/CoreyMSchafer/FastAPI-Full-Course",
-      "stars": 170,
-      "forks": 67,
+      "stars": 171,
+      "forks": 68,
       "language": "Python",
       "topics": [],
       "updatedAt": "2026-04-16T04:04:26Z",
@@ -581,7 +582,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/8683378?v=4",
       "description": "Os estagiários vão a loucura!",
       "url": "https://github.com/gustavoguanabara/angry-trainee",
-      "stars": 96,
+      "stars": 97,
       "forks": 1,
       "language": "JavaScript",
       "topics": [],
@@ -619,6 +620,34 @@
       "countryName": "Egypt"
     },
     {
+      "name": "AutoSkip-for-YouTube",
+      "fullName": "Maher-Elmair/AutoSkip-for-YouTube",
+      "owner": "Maher-Elmair",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/139779947?v=4",
+      "description": "A smart Chrome Extension to automatically skip YouTube ads, mute them if needed, and blur ads without removing them.",
+      "url": "https://github.com/Maher-Elmair/AutoSkip-for-YouTube",
+      "stars": 26,
+      "forks": 4,
+      "language": "TypeScript",
+      "topics": [
+        "ads",
+        "autoskip",
+        "chrome-extension",
+        "i18next",
+        "react",
+        "shadcn-ui",
+        "tailwind-css",
+        "typescript",
+        "vite",
+        "youtube"
+      ],
+      "updatedAt": "2026-10-07T12:28:08Z",
+      "impactScore": 55,
+      "continentId": "africa",
+      "countryId": "egypt",
+      "countryName": "Egypt"
+    },
+    {
       "name": "Maher-Elmair",
       "fullName": "Maher-Elmair/Maher-Elmair",
       "owner": "Maher-Elmair",
@@ -639,34 +668,6 @@
         "web-development"
       ],
       "updatedAt": "2026-09-09T19:47:03Z",
-      "impactScore": 54,
-      "continentId": "africa",
-      "countryId": "egypt",
-      "countryName": "Egypt"
-    },
-    {
-      "name": "AutoSkip-for-YouTube",
-      "fullName": "Maher-Elmair/AutoSkip-for-YouTube",
-      "owner": "Maher-Elmair",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/139779947?v=4",
-      "description": "A smart Chrome Extension to automatically skip YouTube ads, mute them if needed, and blur ads without removing them.",
-      "url": "https://github.com/Maher-Elmair/AutoSkip-for-YouTube",
-      "stars": 26,
-      "forks": 3,
-      "language": "TypeScript",
-      "topics": [
-        "ads",
-        "autoskip",
-        "chrome-extension",
-        "i18next",
-        "react",
-        "shadcn-ui",
-        "tailwind-css",
-        "typescript",
-        "vite",
-        "youtube"
-      ],
-      "updatedAt": "2026-10-07T12:28:08Z",
       "impactScore": 54,
       "continentId": "africa",
       "countryId": "egypt",
@@ -696,7 +697,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/343936?v=4",
       "description": "Expired Modernity: stock visual effects, mass-produced by coding agents",
       "url": "https://github.com/keijiro/exmod",
-      "stars": 7,
+      "stars": 8,
       "forks": 1,
       "language": "Other",
       "topics": [],
@@ -754,7 +755,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/160643822?v=4",
       "description": "Build SEO Optimized Blog with Next.js, Contentlayer, and Tailwind CSS",
       "url": "https://github.com/mohamedelmougy/Nextjs-Contentlayer-blog",
-      "stars": 44,
+      "stars": 43,
       "forks": 1,
       "language": "MDX",
       "topics": [],
@@ -796,7 +797,7 @@
       "language": "Other",
       "topics": [],
       "updatedAt": "2026-07-16T23:02:23Z",
-      "impactScore": 40,
+      "impactScore": 39,
       "continentId": "asia",
       "countryId": "jordan",
       "countryName": "Jordan"
@@ -847,7 +848,7 @@
       "language": "HTML",
       "topics": [],
       "updatedAt": "2026-12-31T05:18:44Z",
-      "impactScore": 39,
+      "impactScore": 37,
       "continentId": "asia",
       "countryId": "jordan",
       "countryName": "Jordan"
@@ -864,7 +865,7 @@
       "language": "TypeScript",
       "topics": [],
       "updatedAt": "2026-12-26T17:34:31Z",
-      "impactScore": 37,
+      "impactScore": 36,
       "continentId": "asia",
       "countryId": "jordan",
       "countryName": "Jordan"
@@ -938,24 +939,7 @@
       "countryName": "Syria"
     }
   ],
-  "issues": [
-    {
-      "repository": "antfu/eslint-config",
-      "title": "Oxlint Integration Plan",
-      "url": "https://github.com/antfu/eslint-config/issues/767",
-      "labels": [
-        "enhancement",
-        "help wanted"
-      ],
-      "language": "JavaScript",
-      "comments": 14,
-      "createdAt": "2025-10-15T02:24:14Z",
-      "relevanceScore": 72,
-      "continentId": "asia",
-      "countryId": "japan",
-      "countryName": "Japan"
-    }
-  ],
+  "issues": [],
   "maintainers": [
     {
       "login": "enghamzasalem",
@@ -999,7 +983,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/11613311?v=4",
       "profileUrl": "https://github.com/hiteshchoudhary",
       "bio": "I make coding videos on youtube and for courses. My youtube channel explains my work more. Check that out",
-      "followers": 62162,
+      "followers": 62175,
       "publicRepos": 130,
       "impactScore": 100,
       "languages": [
@@ -1016,7 +1000,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/43399466?v=4",
       "profileUrl": "https://github.com/iam-veeramalla",
       "bio": "Keep learning, sharing and growing || Principal Software Engineer at Red Hat || Open Source Enthusiast",
-      "followers": 35406,
+      "followers": 35407,
       "publicRepos": 115,
       "impactScore": 100,
       "languages": [
@@ -1034,7 +1018,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/14139137?v=4",
       "profileUrl": "https://github.com/in28minutes",
       "bio": "Helping 1 Million Learners learn Programming, Cloud and DevOps!",
-      "followers": 15349,
+      "followers": 15348,
       "publicRepos": 105,
       "impactScore": 100,
       "languages": [
@@ -1051,12 +1035,11 @@
       "avatar": "https://avatars.githubusercontent.com/u/11247099?v=4",
       "profileUrl": "https://github.com/antfu",
       "bio": "A ship in harbor is safe, but that is not what ships are built for.",
-      "followers": 41377,
+      "followers": 41378,
       "publicRepos": 393,
       "impactScore": 100,
       "languages": [
-        "TypeScript",
-        "JavaScript"
+        "TypeScript"
       ],
       "continentId": "asia",
       "countryId": "japan",
@@ -1069,7 +1052,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/343936?v=4",
       "profileUrl": "https://github.com/keijiro",
       "bio": "Open-source maintainer",
-      "followers": 24019,
+      "followers": 24020,
       "publicRepos": 975,
       "impactScore": 100,
       "languages": [
@@ -1087,7 +1070,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/2605401?v=4",
       "profileUrl": "https://github.com/kenjinote",
       "bio": "I like Win32API, Assembly, C++ and Cryptography. Exploring Quantum Computing. Microsoft MVP Since 2017 - 2026🐳",
-      "followers": 23802,
+      "followers": 23798,
       "publicRepos": 680,
       "impactScore": 100,
       "languages": [
@@ -1122,7 +1105,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/160643822?v=4",
       "profileUrl": "https://github.com/mohamedelmougy",
       "bio": "Full Stack Developer",
-      "followers": 6035,
+      "followers": 6034,
       "publicRepos": 20,
       "impactScore": 100,
       "languages": [
@@ -1140,12 +1123,12 @@
       "avatar": "https://avatars.githubusercontent.com/u/139779947?v=4",
       "profileUrl": "https://github.com/Maher-Elmair",
       "bio": "Web Developer | Frontend Web Developer | Web Designer",
-      "followers": 5727,
+      "followers": 5728,
       "publicRepos": 72,
       "impactScore": 100,
       "languages": [
-        "Other",
-        "TypeScript"
+        "TypeScript",
+        "Other"
       ],
       "continentId": "africa",
       "countryId": "egypt",
@@ -1176,7 +1159,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/53933333?v=4",
       "profileUrl": "https://github.com/philipplackner",
       "bio": "I post awesome Android stuff on my YouTube channel Philipp Lackner.",
-      "followers": 13388,
+      "followers": 13389,
       "publicRepos": 326,
       "impactScore": 100,
       "languages": [
@@ -1193,7 +1176,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/13622306?v=4",
       "profileUrl": "https://github.com/CelaDaniel",
       "bio": "Senior Full Stack Engineer | TypeScript, React, Next.js, Node.js, NestJS, AWS, Docker | LLMs & AI-native products",
-      "followers": 12815,
+      "followers": 12813,
       "publicRepos": 115,
       "impactScore": 100,
       "languages": [
@@ -1210,7 +1193,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/3771963?v=4",
       "profileUrl": "https://github.com/jwasham",
       "bio": "Software Development Engineer at Amazon",
-      "followers": 27431,
+      "followers": 27429,
       "publicRepos": 30,
       "impactScore": 100,
       "languages": [
@@ -1246,7 +1229,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/3488554?v=4",
       "profileUrl": "https://github.com/jhaddix",
       "bio": "Father, hacker, blogger, gamer, & nerd. Bounty Hunter. ",
-      "followers": 12029,
+      "followers": 12033,
       "publicRepos": 78,
       "impactScore": 100,
       "languages": [
@@ -1263,8 +1246,8 @@
       "avatar": "https://avatars.githubusercontent.com/u/8683378?v=4",
       "profileUrl": "https://github.com/gustavoguanabara",
       "bio": "Nerd por natureza. Professor por vocação. Estou aqui para compartilhar conteúdos para iniciantes em Tecnologia.",
-      "followers": 119298,
-      "publicRepos": 16,
+      "followers": 119316,
+      "publicRepos": 17,
       "impactScore": 100,
       "languages": [
         "JavaScript"
@@ -1280,7 +1263,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/2254731?v=4",
       "profileUrl": "https://github.com/diego3g",
       "bio": "coding...",
-      "followers": 32777,
+      "followers": 32776,
       "publicRepos": 78,
       "impactScore": 100,
       "languages": [
@@ -1297,7 +1280,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/2840?v=4",
       "profileUrl": "https://github.com/akitaonrails",
       "bio": "Agile Senior Vibe Coder /\r\nSign up for my newsletter: https://themakitachronicles.com",
-      "followers": 23941,
+      "followers": 23947,
       "publicRepos": 226,
       "impactScore": 100,
       "languages": [
@@ -1314,7 +1297,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/113821964?v=4",
       "profileUrl": "https://github.com/meory101",
       "bio": "It is Meory 🌸🍄\r\n\r\n\r\n\r\n📍Code Lover \r\n📍2 October 2001\r\n📍 Full Stack Mobile Developer AI Engineer\r\n📍 Rookie Mistakes Queen ha ha ha🌚\r\n ",
-      "followers": 734,
+      "followers": 733,
       "publicRepos": 49,
       "impactScore": 99,
       "languages": [
@@ -1368,7 +1351,7 @@
       "avatar": "https://avatars.githubusercontent.com/u/110033974?v=4",
       "profileUrl": "https://github.com/WaelTarabishi",
       "bio": "Software Engineer\r\n",
-      "followers": 324,
+      "followers": 320,
       "publicRepos": 62,
       "impactScore": 91,
       "languages": [
