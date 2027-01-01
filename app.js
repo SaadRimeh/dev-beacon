@@ -344,7 +344,7 @@ function renderTabs() {
   });
 }
 
-function render() {
+function render({ replaceHash = true } = {}) {
   if (!store.dataset || !store.index) return;
   validateState();
   renderControls();
@@ -387,7 +387,7 @@ function render() {
     + store.dataset.issues.filter(itemInScope).length
     + store.dataset.maintainers.filter(itemInScope).length;
   elements.radarCount.textContent = formatNumber(scopeSignals);
-  writeHash();
+  writeHash({ replace: replaceHash });
 }
 
 function setScope(scope) {
@@ -401,8 +401,7 @@ function setScope(scope) {
 
 function setTab(tab, { addHistory = true } = {}) {
   state.tab = tab;
-  render();
-  if (addHistory) writeHash({ replace: false });
+  render({ replaceHash: !addHistory });
 }
 
 function selectGeoFromInput() {
